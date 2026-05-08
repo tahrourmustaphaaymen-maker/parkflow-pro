@@ -1,0 +1,62 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ── Helper: check if the requesting user is an admin ─────────────────────
+    function isAdmin() {
+      return request.auth != null &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+
+    // ── Helper: check if the requesting user owns the document ───────────────
+    function isOwner(ownerId) {
+      return request.auth != null && request.auth.uid == ownerId;
+    }
+
+    // ── users collection ─────────────────────────────────────────────────────
+    // Each user can only read/write their own document. Admins can read all.
+    match /users/{userId} {
+      allow read: if request.auth.uid == userId || isAdmin();
+      allow write: if request.auth.uid == userId;
+    }
+
+    // ── owners collection ─────────────────────────────────────────────────────
+    // Owners read their own doc. Admins can read/write all.
+    match /owners/{ownerId} {
+      allow read: if isOwner(ownerId) || isAdmin();
+      allow write: if isAdmin();
+
+      // ── Subcollections: parkingLots, customers, subscriptions ───────────────
+      // Only the owner themselves (or admins) can access their subcollections.
+      match /parkingLots/{lotId} {
+        allow read, write: if isOwner(ownerId) || isAdmin();
+      }
+
+      match /customers/{customerId} {
+        allow read, write: if isOwner(ownerId) || isAdmin();
+      }
+
+      match /subscriptions/{subId} {
+        allow read, write: if isOwner(ownerId) || isAdmin();
+      }
+    }
+
+    // ── ownerPlans collection ─────────────────────────────────────────────────
+    // Owners can read their own plan. Only admins can write.
+    match /ownerPlans/{ownerId} {
+      allow read: if isOwner(ownerId) || isAdmin();
+      allow write: if isAdmin();
+    }
+
+    // ── adminSubscriptions collection ─────────────────────────────────────────
+    // Admin-only: tracks all owner subscriptions to the SaaS platform.
+    match /adminSubscriptions/{subId} {
+      allow read, write: if isAdmin();
+    }
+
+    // ── Deny everything else by default ───────────────────────────────────────
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

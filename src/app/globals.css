@@ -1,26 +1,187 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --font-sans: "Inter", sans-serif;
+
+  /* ParkFlow Pro Design Tokens */
+  --color-primary: #3525cd;
+  --color-on-primary: #ffffff;
+  --color-primary-container: #4f46e5;
+  --color-on-primary-container: #dad7ff;
+  --color-primary-fixed: #e2dfff;
+  --color-primary-fixed-dim: #c3c0ff;
+  --color-on-primary-fixed: #0f0069;
+  --color-on-primary-fixed-variant: #3323cc;
+  --color-inverse-primary: #c3c0ff;
+  --color-inverse-primary-container: #c3c0ff;
+  --color-surface-tint: #4d44e3;
+
+  --color-secondary: #565e74;
+  --color-on-secondary: #ffffff;
+  --color-secondary-container: #dae2fd;
+  --color-on-secondary-container: #5c647a;
+  --color-secondary-fixed: #dae2fd;
+  --color-secondary-fixed-dim: #bec6e0;
+  --color-on-secondary-fixed: #131b2e;
+  --color-on-secondary-fixed-variant: #3f465c;
+
+  --color-tertiary: #7e3000;
+  --color-on-tertiary: #ffffff;
+  --color-tertiary-container: #a44100;
+  --color-on-tertiary-container: #ffd2be;
+  --color-tertiary-fixed: #ffdbcc;
+  --color-tertiary-fixed-dim: #ffb695;
+  --color-on-tertiary-fixed: #351000;
+  --color-on-tertiary-fixed-variant: #7b2f00;
+
+  --color-error: #ba1a1a;
+  --color-on-error: #ffffff;
+  --color-error-container: #ffdad6;
+  --color-on-error-container: #93000a;
+
+  --color-background: #f8f9ff;
+  --color-on-background: #0b1c30;
+  --color-surface: #f8f9ff;
+  --color-on-surface: #0b1c30;
+  --color-surface-variant: #d3e4fe;
+  --color-on-surface-variant: #464555;
+  --color-surface-bright: #f8f9ff;
+  --color-surface-dim: #cbdbf5;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low: #eff4ff;
+  --color-surface-container: #e5eeff;
+  --color-surface-container-high: #dce9ff;
+  --color-surface-container-highest: #d3e4fe;
+  --color-inverse-surface: #213145;
+  --color-inverse-on-surface: #eaf1ff;
+
+  --color-outline: #777587;
+  --color-outline-variant: #c7c4d8;
+
+  /* Spacing tokens */
+  --spacing-gutter: 24px;
+  --spacing-base: 8px;
+  --spacing-stack-lg: 24px;
+  --spacing-stack-md: 16px;
+  --spacing-stack-sm: 8px;
+  --spacing-sidebar-width: 260px;
+  --spacing-container-max-width: 1440px;
+
+  /* Border radius */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-2xl: 1.25rem;
+
+  /* Font sizes */
+  --text-display-lg: 36px;
+  --text-display-lg--line-height: 44px;
+  --text-display-md: 30px;
+  --text-display-md--line-height: 38px;
+  --text-headline-sm: 20px;
+  --text-headline-sm--line-height: 28px;
+  --text-body-md: 16px;
+  --text-body-md--line-height: 24px;
+  --text-body-sm: 14px;
+  --text-body-sm--line-height: 20px;
+  --text-label-md: 14px;
+  --text-label-md--line-height: 20px;
+  --text-label-xs: 12px;
+  --text-label-xs--line-height: 16px;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 3px 0 rgba(0,0,0,0.04), 0 1px 2px -1px rgba(0,0,0,0.04);
+  --shadow-md: 0 4px 12px 0 rgba(0,0,0,0.08);
+  --shadow-lg: 0 8px 24px 0 rgba(0,0,0,0.12);
+  --shadow-xl: 0 16px 40px 0 rgba(0,0,0,0.16);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+/* ─── Dark mode ──────────────────────────────────────────────────────────────── */
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --color-background: #0f0f1a;
+    --color-on-background: #e8e8ff;
+    --color-surface: #131320;
+    --color-on-surface: #e4e1ff;
+    --color-surface-variant: #1e1e30;
+    --color-on-surface-variant: #9e9bb5;
+    --color-surface-bright: #1a1a2e;
+    --color-surface-dim: #0d0d1a;
+    --color-surface-container-lowest: #0a0a16;
+    --color-surface-container-low: #141422;
+    --color-surface-container: #1c1c2e;
+    --color-surface-container-high: #23233a;
+    --color-surface-container-highest: #2b2b44;
+    --color-outline: #6b6880;
+    --color-outline-variant: #2e2d42;
+    --color-primary: #8b82ff;
+    --color-on-primary: #1a0f6e;
+    --color-primary-container: #3525cd;
+    --color-on-primary-container: #c3c0ff;
+    --color-error: #ffb4ab;
+    --color-error-container: #93000a;
+    --color-on-error: #690005;
+    --color-inverse-surface: #e4e1ff;
+    --color-inverse-on-surface: #131320;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ─── Material Symbols ───────────────────────────────────────────────────────── */
+
+.material-symbols-outlined {
+  font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+  vertical-align: middle;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+}
+
+/* ─── Scrollbar ───────────────────────────────────────────────────────────────  */
+
+.scrollbar-hide::-webkit-scrollbar { display: none; }
+.scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* ─── Focus ring ──────────────────────────────────────────────────────────────  */
+
+:focus-visible {
+  outline: 2px solid #3525cd;
+  outline-offset: 2px;
+}
+
+/* ─── Page transitions ────────────────────────────────────────────────────────  */
+
+main {
+  animation: page-fade-in 0.2s ease-out;
+}
+
+@keyframes page-fade-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ─── Mobile gutter override ─────────────────────────────────────────────────── */
+
+/* Use p-4 on mobile, p-gutter on md+ via main tag */
+main.p-gutter {
+  padding: 1rem;
+}
+
+@media (min-width: 768px) {
+  main.p-gutter {
+    padding: var(--spacing-gutter);
+  }
+}
+
+/* ─── Tap highlight ───────────────────────────────────────────────────────────  */
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ─── Smooth scroll ───────────────────────────────────────────────────────────  */
+
+html {
+  scroll-behavior: smooth;
 }
